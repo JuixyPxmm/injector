@@ -1,0 +1,24 @@
+name: Build Injector
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Compile
+        run: cl /nologo /EHsc /O2 /W3 /MT /DUNICODE /D_UNICODE Injector.cpp /Fe:Injector.exe
+
+      - name: Upload exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: Injector-x64
+          path: Injector.exe
