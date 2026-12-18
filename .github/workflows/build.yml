@@ -14,7 +14,12 @@ jobs:
         with:
           arch: x64
 
+      - name: Show files
+        shell: cmd
+        run: dir
+
       - name: Compile
+        shell: cmd
         run: cl /nologo /EHsc /O2 /W3 /MT /DUNICODE /D_UNICODE Injector.cpp /Fe:Injector.exe
 
       - name: Upload exe
